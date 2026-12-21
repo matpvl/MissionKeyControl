@@ -6,11 +6,12 @@ normal way (F3, Control-Up, swipe up), then:
 | Key | Action |
 |---|---|
 | ← → ↑ ↓ | Move selection to the nearest window in that direction |
+| J L I K | Same as ← → ↑ ↓ (I up, J left, K down, L right) |
 | Return / Enter | Open the selected window |
 | Space | Quick Look the selected window (native macOS) |
 | Esc | Close Mission Control (native macOS) |
 
-The first arrow press selects the window closest to your cursor. Arrow keys with
+The first arrow or IJKL press selects the window closest to your cursor. Arrow keys with
 modifiers (Control-← → for switching Spaces, etc.) pass through untouched, and
 outside Mission Control MissionKeyControl does nothing.
 
@@ -65,7 +66,7 @@ missing or extra ones show up (e.g. Spaces bar items), adjust
 Mission Control is drawn by the Dock process, which exposes window thumbnails via
 the Accessibility API (the same data VoiceOver uses). MissionKeyControl:
 
-1. Installs a keyboard event tap for arrow keys and Return.
+1. Installs a keyboard event tap for the arrow keys, IJKL and Return.
 2. On each key press, checks whether the Dock has its Mission Control group
    (`AXIdentifier == "mc"`). If not, the key passes through normally.
 3. Reads the thumbnails' positions, picks the nearest one in the pressed direction,

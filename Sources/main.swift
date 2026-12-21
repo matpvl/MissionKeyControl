@@ -1,14 +1,14 @@
 // MissionKeyControl — keyboard window selection for macOS Mission Control.
 //
 // Open Mission Control as usual (F3 / Control-Up / swipe). While it is on screen:
-//   Arrow keys      move the selection to the nearest window in that direction
+//   Arrows / IJKL   move the selection to the nearest window in that direction
 //   Return / Enter  open the selected window
 //   Space           (native) Quick Look the selected window
 //   Escape          (native) close Mission Control
 //
 // How it works: Mission Control is drawn by the Dock process, which exposes the
 // window thumbnails through the Accessibility API (that's what VoiceOver uses).
-// MissionKeyControl reads those thumbnails, intercepts plain arrow keys only while
+// MissionKeyControl reads those thumbnails, intercepts those plain keys only while
 // Mission Control is open, moves the cursor onto the chosen thumbnail (so macOS
 // draws its own hover highlight) and clicks it on Return.
 
@@ -195,9 +195,14 @@ enum KeyCode {
     static let right: CGKeyCode = 124
     static let down: CGKeyCode = 125
     static let up: CGKeyCode = 126
+    // Physical key positions: I/J/K/L on a QWERTY layout.
+    static let i: CGKeyCode = 34
+    static let j: CGKeyCode = 38
+    static let k: CGKeyCode = 40
+    static let l: CGKeyCode = 37
     static let returnKey: CGKeyCode = 36
     static let keypadEnter: CGKeyCode = 76
-    static let handled: Set<CGKeyCode> = [left, right, down, up, returnKey, keypadEnter]
+    static let handled: Set<CGKeyCode> = [left, right, down, up, i, j, k, l, returnKey, keypadEnter]
 }
 
 final class KeyInterceptor {
@@ -329,9 +334,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         default:
             let direction: Direction
             switch code {
-            case KeyCode.left: direction = .left
-            case KeyCode.right: direction = .right
-            case KeyCode.up: direction = .up
+            case KeyCode.left, KeyCode.j: direction = .left
+            case KeyCode.right, KeyCode.l: direction = .right
+            case KeyCode.up, KeyCode.i: direction = .up
             default: direction = .down
             }
             let target: Int?
