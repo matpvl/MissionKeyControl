@@ -78,3 +78,7 @@ No SIP changes, no code injection into the Dock.
 
 Quit from the menu bar, delete `/Applications/MissionKeyControl.app`, and remove it from
 the Accessibility list.
+
+## License
+
+[MIT](LICENSE)
